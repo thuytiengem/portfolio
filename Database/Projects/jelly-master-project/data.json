@@ -12,7 +12,7 @@
     "Event Game Designer"
   ],
   "video": {
-    "youtube": "Z8-sOhvWW0s",
+    "youtube": "mSQTFvVSeDM",
     "orientation": "landscape"
   },
   "description": {
@@ -364,5 +364,6 @@
         "vi": "Đảm nhiệm nhiều vai trò và đầu việc cùng lúc giúp tôi học cách quản lý thời gian và sắp xếp thứ tự ưu tiên hiệu quả hơn. Đồng thời, trải nghiệm này giúp tôi hiểu sâu hơn về cách artist, developer, game designer và tester phối hợp xuyên suốt quá trình sản xuất game để tạo nên trải nghiệm nhất quán cho người chơi."
       }
     }
-  ]
+  ],
+  "thumbnail": "images/thumbnail.jpg"
 }

@@ -150,5 +150,9 @@
   "period": {
     "en": "since 2022",
     "vi": "từ 2022"
+  },
+  "video": {
+    "youtube": "KRFYuQpIJnc",
+    "orientation": "landscape"
   }
 }

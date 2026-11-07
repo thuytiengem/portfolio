@@ -197,5 +197,9 @@
         "vi": "Học cách kiểm thử gameplay và đưa ra phản hồi cụ thể, có tính ứng dụng cho đội ngũ lập trình và Game Designer nhằm cải thiện game feel (cảm giác chơi game)."
       }
     }
-  ]
+  ],
+  "video": {
+    "youtube": "NIHrD_41LYg",
+    "orientation": "landscape"
+  }
 }
