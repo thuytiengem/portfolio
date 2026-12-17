@@ -108,5 +108,10 @@
   },
   "downloads": "1M+",
   "members": 5,
-  "genre": "CASUAL"
+  "genre": "CASUAL",
+  "video": {
+    "youtube": "WbcGeKP4inE",
+    "orientation": "portrait"
+  },
+  "logo": "images/logo.jpg"
 }

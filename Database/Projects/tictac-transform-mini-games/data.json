@@ -10,7 +10,8 @@
   ],
   "exploreUrl": "",
   "stores": {
-    "googlePlay": "https://play.google.com/store/apps/details?id=com.fc.p.cp.transform.game.tricky.puzzle&hl=en"
+    "googlePlay": "https://play.google.com/store/apps/details?id=com.fc.p.cp.transform.game.tricky.puzzle&hl=en",
+    "apk": "https://drive.google.com/file/d/14Az49Gwcd0z2ZUYCGYICj2JFUVl4ualg/view?usp=sharing"
   },
   "studio": "Champion Game Studio x Falcon Game Studio",
   "period": {
@@ -136,5 +137,10 @@
         "vi": "Mình học được cách chủ động xử lý các vấn đề phát sinh một cách kịp thời và dứt khoát, tránh để những vấn đề tồn đọng ảnh hưởng đến toàn bộ quy trình sản xuất."
       }
     }
-  ]
+  ],
+  "video": {
+    "youtube": "48jo8cYh83U",
+    "orientation": "portrait"
+  },
+  "logo": "images/logo.jpg"
 }

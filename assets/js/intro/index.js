@@ -1,5 +1,5 @@
 // Intro runner: builds the glass scene + particles, sets the texts and plays timeline.js.
-// Returns replay(): plays the intro again from a fresh scene (used by the Home link / logo).
+// Returns replay(): plays the intro again from a fresh scene (currently unused: the owner wants the intro only on a page load).
 import { INTRO_ENABLED, TIMELINE } from "./timeline.js";
 import { STEPS } from "./steps.js";
 import { preloadTextures, buildStage, tremble, errorGlitch } from "./effects/glass.js";

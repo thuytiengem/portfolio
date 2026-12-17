@@ -92,6 +92,7 @@
   min-height: 2.2em; display: flex; align-items: flex-end;
   font: 24px/1.1 var(--font-title); letter-spacing: .02em; text-transform: uppercase; overflow-wrap: anywhere;
 }
+.gc-title.alt-font { font-size: 21px; }   /* Montserrat is wider than Qualy */
 /* GENRE Casual │ TEAM 7 members │ DOWNLOADS 70M+ */
 .gc-stats { display: flex; flex-wrap: wrap; gap: 6px 0; }
 .gc-stat { display: grid; padding: 0 14px; border-left: 1px solid #d38cff44; }

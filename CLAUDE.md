@@ -33,6 +33,7 @@ The owner writes in Vietnamese — reply in Vietnamese.
   `assets/css/portfolio-menu.css` (topbar "Portfolio" dropdown on every page; init after `initI18n`, before `initMenu`),
   `page-banner.js` + `assets/css/page-banner.css` (HUD page banner of games.html / art2d.html / art3d.html / graphic-design.html list; `titleFont()` = Montserrat
   fallback `.alt-font` (base.css) for titles with Vietnamese letters Qualy lacks — ă ơ ư ĩ ũ and stacked marks ả ạ ế ậ …).
+  EVERY element drawn in `--font-title` must go through `titleFont()` (project page: `ttl` / `lblTtl` in project/parts.js; game cards: games/cards.js).
 - `project-pager.js` + `assets/css/project-pager.css` — Previous / All / Next bar of project.html and graphic-design.html?id=… (+ `focusCardFromHash(prefix)`).
 - `portfolio-studio/` — local editor (server.mjs = no-dependency Node server + API; studio.js UI). Writes need the `X-Studio: 1` header; localhost only.
 
@@ -42,8 +43,10 @@ The owner writes in Vietnamese — reply in Vietnamese.
 - Intro = demo 2 "Power Surge" (picked from 5 texture demos; demos deleted): circuit lines on → glass fades in → overload →
   white-out + 3D explosion; only ~24 small particles after the break, they stop on screen; idle "signal error" glitches on
   shards, particles and the PORTFOLIO title.
-- Intro plays on every load, no skip button; shards stay and tremble slowly; topbar + brand/quote FADE in (no typing, no slide-down).
+- Intro plays on every page load / reload (not on logo clicks), no skip button; shards stay and tremble slowly; topbar + brand/quote FADE in (no typing, no slide-down).
 - Every YouTube video (home Featured + Blender, project page) sits in the cyan HUD corner frame: `framedVideo()` in youtube.js, `.hud-frame` in sections.css.
+- Video sound (owner): every video starts at 25 % volume (`VOLUME` in youtube.js) WITH sound when the browser allows it; when
+  the browser blocks unmuted autoplay (no click on the page yet) it plays muted and unmutes at the visitor's first click / tap / key.
 - Featured/Blender: YouTube only, autoplay when scrolled into view, portrait (Shorts) layout supported; portrait video → info panel stretches to video height.
 - Artworks: looping coverflow carousel, auto snap, autoplay, background cross-fade "Dissolve + zoom", per-image title/description.
 - Explore buttons stay. Featured Explore → `exploreUrl` if set, else `project.html?id=<folder>`; Blender → `art3d.html#<id>`, Personal Artworks → `art2d.html#<section of the slide>` (below); About unchanged.
@@ -61,10 +64,13 @@ The owner writes in Vietnamese — reply in Vietnamese.
   frame `assets/ui/store-button/` (owner picked design 1 "neon chamfer" of 10), labels `store_*` in web-config i18n, editable in Studio.
 - Custom cursor = "Laser comet" (owner picked design 8 of 10, built from their star-cursor reference): `assets/js/cursor.js`
   (engine + design, `initCursor()` in main.js) + "Custom cursor" rules in base.css. Mouse only; add new clickable classes to CLICKABLE.
-- Coming back from a project page (Back to projects, Portfolio/About links, browser Back) opens the home page WITHOUT the intro
-  (sessionStorage flag, `assets/js/intro/skip.js`); only the logo (#brand) on those pages plays it again; their Home link does not (owner). Same on games.html, art2d.html and art3d.html.
-- Clicking the logo scrolls to the top and replays the intro; the topbar stays visible (`runIntro` returns `replay()`). The Home link
-  only scrolls to the top, no intro (owner).
+- NO "Home" item in the topbar (owner: duplicate of the logo; `nav_home` removed). The intro plays ONLY on a page load / reload of
+  index.html, never on a logo click (owner).
+- Coming back from a sub-page (logo, Back to projects, Portfolio/About links, browser Back) opens the home page WITHOUT the intro
+  (sessionStorage flag, `assets/js/intro/skip.js`), on project.html, games.html, art2d.html, art3d.html and graphic-design.html.
+- Home page logo click = smooth scroll to the top only (no intro). Reload (F5) of the home page = back at the top with the intro,
+  not at the old scroll spot (inline script in index.html <head>: `scrollRestoration = "manual"` + drop the #hash on reload).
+  `runIntro` still returns `replay()` but nothing calls it now.
 - Description panel, Explore button and hero quote bar (`assets/ui/text-frame/text-frame.png`, owner's art) = image frames with 9-slice via CSS `border-image` (owner picked this over canvas / 9 files);
   slices edited visually in Studio → "Giao diện" (Unity Sprite Editor style). Default PNGs are generated at 2x (`scale: 0.5`).
   Each frame gets a dark layer behind it cut to the frame's own shape (`::after` + `mask-border` of the same image; `backdrop`

@@ -95,5 +95,8 @@
   },
   "logo": "images/logo.jpg",
   "cover": "images/cover.jpg",
-  "thumbnail": "images/thumbnail.jpg"
+  "thumbnail": "images/thumbnail.jpg",
+  "stores": {
+    "apk": "https://drive.google.com/file/d/1wVLqFXpNbvyOoq_7jnnpF55fd6-QVhWC/view?usp=drive_link"
+  }
 }

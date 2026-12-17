@@ -57,18 +57,19 @@ async function main() {
   initNav();
   // sections are rendered after load, so jump to a #hash once they exist
   if (location.hash.length > 1) document.querySelector(location.hash)?.scrollIntoView({ behavior: "instant" });
+  // reload → the intro plays at the top, not over the old scroll spot (flag from the inline script in index.html)
+  if (window.__reloadTop) scrollTo({ top: 0, behavior: "instant" });
 
-  const replayIntro = await runIntro(config, () => {
+  await runIntro(config, () => {
     $("#topbar").classList.add("show");
     document.documentElement.classList.remove("intro-lock");
   });
-  // logo: the intro starts right away while the page scrolls back to the top (the topbar stays); Home link: only the scroll
-  $$('#brand, #nav a[href="#home"]').forEach(a => a.addEventListener("click", e => {
+  // logo = back to the top only; the intro plays only on a page load / reload (owner)
+  $("#brand").addEventListener("click", e => {
     e.preventDefault();
     history.replaceState(null, "", location.pathname + location.search);
-    if (a.id === "brand") replayIntro();
     scrollTo({ top: 0, behavior: "smooth" });
-  }));
+  });
 }
 
 function initNav() {

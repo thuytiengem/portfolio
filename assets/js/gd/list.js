@@ -2,9 +2,8 @@
 // gameCard + games.css) fed from the same project records as the detail view. Tools = the tag row, "client · year"
 // under the title, card → graphic-design.html?id=<id>.
 import { h, reveal } from "../utils.js";
-import { bind } from "../i18n.js";
 import { lbl } from "../project/parts.js";
-import { pageBanner, titleFont } from "../page-banner.js";
+import { pageBanner } from "../page-banner.js";
 import { gameCard } from "../games/cards.js";
 import { projectHref } from "./model.js";
 import { focusCardFromHash } from "../project-pager.js";
@@ -19,8 +18,7 @@ const toCard = p => ({
 function card(p, i) {
   const el = gameCard(toCard(p), i);
   el.id = `gd-${p.id}`;                                   // "← All design projects" comes back to this card
-  const t = el.querySelector(".gc-title");
-  if (t) bind(t, titleFont);                              // Vietnamese names Qualy can't draw → Montserrat
+  const t = el.querySelector(".gc-title");               // (the card itself switches Vietnamese names to Montserrat)
   const meta = metaLine(p, "gd-meta gc-meta");
   if (meta) (t || el.querySelector(".gc-body").firstChild)?.after(meta);
   el.style.setProperty("--d", `${(i % 3) * 90}ms`);       // staggered entrance along each row

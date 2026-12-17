@@ -18,9 +18,8 @@ import { gameCard } from "./cards.js";
 
 async function main() {
   initCursor();
-  // like project.html: going back home (← Home, Portfolio / About links, browser Back) skips the intro, Home / logo play it
+  // like project.html: going back home (logo, ← Home, Portfolio / About links, browser Back) skips the intro; only a reload plays it
   skipNextIntro(true);
-  $("#brand").addEventListener("click", () => skipNextIntro(false));   // only the logo replays the intro, Home does not
 
   const [config, games] = await Promise.all([loadJSON("web-config.json"), loadGames(), loadFrames()]);
   initI18n(config);

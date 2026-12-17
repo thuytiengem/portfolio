@@ -3,6 +3,7 @@
 import { h } from "../utils.js";
 import { tr, label, bind, bindText } from "../i18n.js";
 import { setRich } from "../richtext.js";
+import { titleFont } from "../page-banner.js";
 import { has } from "./model.js";
 
 // ---------- text ----------
@@ -10,6 +11,11 @@ import { has } from "./model.js";
 export const txt = (tag, value, cls) => has(value) ? bindText(h(tag, { class: cls }), value) : null;
 /** UI label (i18n key) that follows the language */
 export const lbl = (tag, key, cls, vars) => bind(h(tag, { class: cls }), el => setRich(el, label(key, vars)));
+// Title-font (Qualy) versions: a text with Vietnamese letters Qualy can't draw switches to Montserrat (.alt-font)
+/** title from a data value; null when empty */
+export const ttl = (tag, value, cls) => has(value) ? bind(h(tag, { class: cls }), el => titleFont(setRich(el, tr(value)))) : null;
+/** title from a UI label */
+export const lblTtl = (tag, key, cls, vars) => bind(h(tag, { class: cls }), el => titleFont(setRich(el, label(key, vars))));
 
 /** Paragraph OR bullet list, decided per language: a string → <p>, an array → <ul class="list">. */
 export function rich(value, cls = "") {
@@ -64,13 +70,13 @@ export function hudStats(m) {
   if (has(m.genre)) items.push(["genre", "pd_genre", el => setRich(el, String(tr(m.genre)))]);
   if (!items.length) return null;
   return h("div", { class: "hud-stats" }, items.map(([id, key, value]) =>
-    h("div", { class: `stat stat-${id}` }, bind(h("b"), value), lbl("small", key))));
+    h("div", { class: `stat stat-${id}` }, bind(h("b"), el => { value(el); titleFont(el); }), lbl("small", key))));
 }
 
 // ---------- sections ----------
 /** numbered section: "01 MY ROLES ───" heading + body */
 export function section(id, key, n, body) {
   return h("section", { class: "pd-sec hud-sec", id },
-    h("div", { class: "container" }, h("header", { class: "pd-h" }, h("span", { class: "pd-h-num" }, num(n)), lbl("h2", key))),
+    h("div", { class: "container" }, h("header", { class: "pd-h" }, h("span", { class: "pd-h-num" }, num(n)), lblTtl("h2", key))),
     h("div", { class: "container" }, body));
 }

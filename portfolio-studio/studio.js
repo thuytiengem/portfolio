@@ -21,7 +21,7 @@ const KINDS = {
 };
 // short explanations for the UI text keys in web-config.json → i18n
 const KEY_HINTS = {
-  nav_home: "Menu: Home", nav_portfolio: "Menu: Portfolio", nav_about: "Menu: About me", nav_contact: "Menu: Contact",
+  nav_portfolio: "Menu: Portfolio", nav_about: "Menu: About me", nav_contact: "Menu: Contact",
   featured_title: "Tiêu đề section dự án", blender_title: "Tiêu đề section Blender", artworks_title: "Tiêu đề section 2D Artwork",
   artworks_other: "2D Artwork trang chủ: tiêu đề phần 02 (3 thẻ mục)", about_title: "Tiêu đề section About",
   description: "Nhãn khung mô tả", responsibilities: "Nhãn khung trách nhiệm", explore: "Chữ trên nút Explore", read_cv: "Chữ trên nút xem CV (About)",

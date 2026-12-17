@@ -27,10 +27,9 @@ async function loadProject(id) {
 
 async function main() {
   initCursor();
-  // going back to the home page (Back to projects, Portfolio/About links, browser Back) opens it without the intro;
-  // Home / logo still play it, like they do on the home page
+  // going back to the home page (logo, Back to projects, Portfolio/About links, browser Back) opens it without the intro;
+  // only a reload of the home page plays it
   skipNextIntro(true);
-  $("#brand").addEventListener("click", () => skipNextIntro(false));   // only the logo replays the intro, Home does not
   const id = new URLSearchParams(location.search).get("id")?.trim();
   const [config, project, games] = await Promise.all([loadJSON("web-config.json"), loadProject(id), loadGames(), loadFrames()]);
   initI18n(config);

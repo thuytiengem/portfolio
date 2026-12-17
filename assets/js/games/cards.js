@@ -5,6 +5,7 @@ import { h } from "../utils.js";
 import { tr, label, bind, bindText } from "../i18n.js";
 import { setRich, stripRich } from "../richtext.js";
 import { has } from "../project/model.js";
+import { titleFont } from "../page-banner.js";
 import { blurb } from "./model.js";
 
 const lbl = (tag, key) => bind(h(tag), el => setRich(el, label(key)));
@@ -26,7 +27,8 @@ function media(c) {
     : h("div", { class: "gc-ph", "aria-hidden": "true" }, h("span", {}, initials(c))));
 }
 const logo = c => c.logo ? h("img", { class: "gc-logo", src: c.logo, alt: "", loading: "lazy" }) : null;
-const title = c => has(c.title) ? bindText(h("h2", { class: "gc-title" }), c.title) : null;
+// Vietnamese names Qualy can't draw → Montserrat (.alt-font)
+const title = c => has(c.title) ? bind(h("h2", { class: "gc-title" }), el => titleFont(setRich(el, tr(c.title)))) : null;
 const desc = c => has(blurb(c)) ? bind(h("p", { class: "gc-desc" }), el => setRich(el, blurb(c))) : null;
 
 /** role tags: the first `max` + a "+k" tag (the rest in its tooltip) */

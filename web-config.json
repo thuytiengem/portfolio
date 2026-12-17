@@ -139,7 +139,6 @@
   },
   "i18n": {
     "en": {
-      "nav_home": "Home",
       "nav_portfolio": "Portfolio",
       "nav_about": "About me",
       "nav_contact": "Contact",
@@ -255,7 +254,6 @@
       "gd_open_images": "Open {n} images"
     },
     "vi": {
-      "nav_home": "Trang chủ",
       "nav_portfolio": "Dự án",
       "nav_about": "Về tôi",
       "nav_contact": "Liên hệ",

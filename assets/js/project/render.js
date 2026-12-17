@@ -10,7 +10,7 @@ import { projectPager } from "../project-pager.js";
 import { has } from "./model.js";
 import { filmstrip } from "./gallery.js";
 import {
-  txt, lbl, rich, richNow, itemsOf, wrap, num, logoImg, coverLayer, tagList, backLink, metaLine, hudStats, section,
+  txt, ttl, lbl, lblTtl, rich, richNow, itemsOf, wrap, num, logoImg, coverLayer, tagList, backLink, metaLine, hudStats, section,
 } from "./parts.js";
 
 /** learned item → { title, text } (an item is a string, { en, vi } or { title, text }) */
@@ -24,7 +24,7 @@ const problemSolution = c => [
 function header(m) {
   const frame = has(m.video?.youtube) ? framedVideo(m.video) : null;
   const info = wrap("panel hud-info",
-    wrap("pd-app", logoImg(m), wrap("pd-app-text", txt("h1", m.title, "pd-title"), metaLine(m))),
+    wrap("pd-app", logoImg(m), wrap("pd-app-text", ttl("h1", m.title, "pd-title"), metaLine(m))),
     tagList(m.tags),
     storeButtons(m.stores));
   return h("header", { class: "pd-head hud-head" }, coverLayer(m),
@@ -36,11 +36,11 @@ function header(m) {
 
 const bodies = {
   roles: m => m.roles.length ? h("div", { class: "role-cards" }, m.roles.map((r, i) =>
-    h("article", { class: "role-card" }, h("span", { class: "role-idx" }, num(i + 1)), txt("h3", r.title), rich(r.text)))) : null,
+    h("article", { class: "role-card" }, h("span", { class: "role-idx" }, num(i + 1)), ttl("h3", r.title), rich(r.text)))) : null,
 
   progression: m => m.progression.length ? h("div", { class: "stages-v" }, m.progression.map((s, i) =>
     h("article", { class: "stage-v", id: s.id ? `step-${s.id}` : null },
-      h("div", { class: "stage-v-head" }, h("span", { class: "stage-v-n" }, num(i + 1)), txt("h3", s.name),
+      h("div", { class: "stage-v-head" }, h("span", { class: "stage-v-n" }, num(i + 1)), ttl("h3", s.name),
         s.images.length ? lbl("span", s.images.length === 1 ? "pd_image" : "pd_images", "pd-count", { n: s.images.length }) : null),
       rich(s.text, "stage-text"),
       filmstrip(s.images)))) : null,
@@ -82,7 +82,7 @@ export function gamesPager(games, id) {
 export function renderNotFound(main) {
   main.replaceChildren(h("div", { class: "container pd-missing" },
     h("p", { class: "pd-missing-code", "aria-hidden": "true" }, "404"),
-    lbl("h1", "pd_not_found", "pd-missing-title"),
+    lblTtl("h1", "pd_not_found", "pd-missing-title"),
     lbl("p", "pd_not_found_text", "pd-missing-text"),
     backLink()));
 }

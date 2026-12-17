@@ -13,6 +13,18 @@
 <link rel="stylesheet" href="assets/css/intro.css">
 <link rel="stylesheet" href="assets/css/sections.css">
 <link rel="stylesheet" href="assets/css/portfolio-menu.css">
+<script>
+  // reload (F5) = the intro plays at the top of the page, not over the spot the visitor was at (owner):
+  // no scroll restore, no #section jump. Back / forward navigation keeps the browser's normal restore.
+  try {
+    if (performance.getEntriesByType("navigation")[0]?.type === "reload") {
+      window.__reloadTop = true;                         // main.js scrolls to the top once the sections exist
+      history.scrollRestoration = "manual";
+      if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+      addEventListener("pagehide", () => { history.scrollRestoration = "auto"; });
+    }
+  } catch {}
+</script>
 </head>
 <body>
 <canvas class="rain" id="rain" aria-hidden="true"></canvas>
@@ -21,7 +33,6 @@
 <header class="topbar" id="topbar">
   <a class="brand" href="#home" id="brand"></a>
   <nav class="nav" id="nav">
-    <a href="#home" data-i18n="nav_home"></a>
     <a href="#featured" data-i18n="nav_portfolio"></a>
     <a href="#about" data-i18n="nav_about"></a>
     <a href="#contact" data-i18n="nav_contact"></a>
